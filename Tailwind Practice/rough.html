@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tailwind Navbar</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-pink-50">
+
+<!-- NAVBAR -->
+<nav class="bg-pink-100 shadow-md px-6 py-4 flex justify-between items-center">
+
+  <!-- LOGO -->
+  <div class="text-lg font-bold text-pink-600">
+    📖 MyLibrary
+  </div>
+
+  <!-- MENU BUTTON (MOBILE) -->
+  <div class="md:hidden text-2xl cursor-pointer" onclick="toggleMenu()">
+    ☰
+  </div>
+
+  <!-- NAV LINKS -->
+  <ul id="navLinks" class="hidden md:flex gap-6 items-center">
+
+    <li><a href="#" class="hover:text-pink-600">Home</a></li>
+
+    <!-- DROPDOWN -->
+    <li class="relative group">
+      <a href="#" class="hover:text-pink-600">Books ▾</a>
+
+      <!-- DROPDOWN MENU -->
+      <ul class="absolute left-0 mt-2 w-40 bg-white shadow-lg rounded hidden group-hover:block">
+        <li><a href="#" class="block px-4 py-2 hover:bg-pink-100">Romance</a></li>
+        <li><a href="#" class="block px-4 py-2 hover:bg-pink-100">Thriller</a></li>
+        <li><a href="#" class="block px-4 py-2 hover:bg-pink-100">Fantasy</a></li>
+      </ul>
+    </li>
+
+    <li><a href="#" class="hover:text-pink-600">Reviews</a></li>
+    <li><a href="#" class="hover:text-pink-600">Contact</a></li>
+
+  </ul>
+</nav>
+
+<!-- MOBILE MENU SCRIPT -->
+<script>
+function toggleMenu() {
+  document.getElementById("navLinks").classList.toggle("hidden");
+}
+</script>
+
+</body>
+</html>
